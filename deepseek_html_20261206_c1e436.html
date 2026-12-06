@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Особенности пород кошек</title>
+    <style>
+        /* Базовые стили для всего документа */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: #fef7f0; /* тёплый светлый фон, ассоциирующийся с уютом */
+            color: #2e241f;
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Обёртка для контента, чтобы футер всегда был внизу */
+        .content {
+            flex: 1;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2.5rem 1.5rem;
+            width: 100%;
+        }
+
+        /* Стили для заголовка */
+        header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            padding-bottom: 1.2rem;
+            border-bottom: 3px dashed #d9b8a4;
+        }
+
+        h1 {
+            font-size: 2.6rem;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+            color: #4a3728;
+            margin-bottom: 0.5rem;
+        }
+
+        .subhead {
+            font-size: 1.1rem;
+            color: #7f5e4b;
+            font-style: italic;
+        }
+
+        /* Основной блок с описанием */
+        .description {
+            background-color: #ffffffd9; /* полупрозрачный белый, чтобы смягчить фон */
+            padding: 2rem 2rem;
+            border-radius: 28px;
+            box-shadow: 0 10px 25px -8px rgba(90, 60, 40, 0.15);
+            border: 1px solid #f0ddd2;
+        }
+
+        .description h2 {
+            font-size: 1.8rem;
+            font-weight: 500;
+            color: #4a3728;
+            margin-bottom: 1.2rem;
+            text-align: center;
+            border-left: 5px solid #c99e82;
+            padding-left: 1rem;
+            text-align: left;
+        }
+
+        .description p {
+            font-size: 1.1rem;
+            margin-bottom: 1.2rem;
+            color: #3d2e26;
+            text-align: justify;
+        }
+
+        /* Список пород с особенностями и фотографиями */
+        .breed-list {
+            list-style: none;
+            margin-top: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .breed-item {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            background: #faf1ea;
+            padding: 1rem 1.2rem 1rem 1rem;
+            border-radius: 40px 12px 40px 12px;
+            border-left: 6px solid #b28b74;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+            transition: transform 0.15s ease, background 0.15s ease;
+        }
+
+        .breed-item:hover {
+            background: #f5e5da;
+            transform: scale(1.01);
+        }
+
+        /* Круглое фото кошки */
+        .breed-photo {
+            flex-shrink: 0;
+            width: 95px;
+            height: 95px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #ffffff;
+            box-shadow: 0 4px 10px rgba(100, 70, 50, 0.2);
+            background-color: #e8d9cf;
+        }
+
+        .breed-text {
+            flex: 1;
+            font-size: 1.02rem;
+        }
+
+        .breed-text strong {
+            display: block;
+            color: #5e3e2c;
+            font-weight: 600;
+            font-size: 1.12rem;
+            margin-bottom: 0.2rem;
+        }
+
+        /* Футер */
+        footer {
+            background-color: #e6d5c9;
+            color: #3e2f26;
+            text-align: center;
+            padding: 1.5rem 1rem;
+            font-size: 1rem;
+            border-top: 1px solid #cfb7a8;
+            margin-top: 2rem;
+            width: 100%;
+        }
+
+        footer p {
+            margin: 0.2rem 0;
+        }
+
+        .footer-small {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-top: 0.5rem;
+        }
+
+        /* Адаптивность для мобильных */
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .content {
+                padding: 1.8rem 1rem;
+            }
+
+            .description {
+                padding: 1.5rem 1.2rem;
+            }
+
+            .description h2 {
+                font-size: 1.5rem;
+            }
+
+            .breed-item {
+                flex-direction: column;
+                text-align: center;
+                padding: 1.2rem 1rem;
+                border-radius: 20px;
+            }
+
+            .breed-photo {
+                width: 110px;
+                height: 110px;
+            }
+
+            .breed-text {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="content">
+        <header>
+            <h1>🐈 Особенности пород кошек</h1>
+            <div class="subhead">У каждой породы — свой характер и шарм</div>
+        </header>
+
+        <section class="description">
+            <h2>Краткий путеводитель по кошачьему разнообразию</h2>
+            <p>
+                Кошки живут рядом с человеком тысячи лет, и за это время появилось множество пород. 
+                Одни отличаются необычной внешностью, другие — удивительным темпераментом, третьи — 
+                особыми требованиями к уходу. Выбор питомца — ответственный шаг, и знание породных 
+                черт помогает найти настоящего друга.
+            </p>
+            <p>
+                Ниже — несколько ярких представителей с фотографиями, чьи особенности стоит учитывать, 
+                если вы задумываетесь о появлении кошки в доме.
+            </p>
+
+            <ul class="breed-list">
+                <!-- Британская короткошёрстная -->
+                <li class="breed-item">
+                    <img class="breed-photo"
+                         src="https://images.unsplash.com/photo-1592194996308-7b43878e84a6?w=200&h=200&fit=crop&crop=faces&auto=format&q=80"
+                         alt="Британская короткошёрстная кошка"
+                         loading="lazy">
+                    <div class="breed-text">
+                        <strong>Британская короткошёрстная</strong>
+                        Плюшевая шерсть, независимый, но ласковый нрав. Отлично подходит 
+                        для семей с детьми, не требует сложного ухода.
+                    </div>
+                </li>
+
+                <!-- Мейн-кун -->
+                <li class="breed-item">
+                    <img class="breed-photo"
+                         src="https://images.unsplash.com/photo-1606214174585-fe31582dc6ee?w=200&h=200&fit=crop&crop=faces&auto=format&q=80"
+                         alt="Мейн-кун"
+                         loading="lazy">
+                    <div class="breed-text">
+                        <strong>Мейн-кун</strong>
+                        Крупнейшая домашняя порода, дружелюбный «гигант». Умён, общителен, 
+                        любит воду и нуждается в просторе для игр.
+                    </div>
+                </li>
+
+                <!-- Сфинкс -->
+                <li class="breed-item">
+                    <img class="breed-photo"
+                         src="https://images.unsplash.com/photo-1633722715463-d30f4f325e24?w=200&h=200&fit=crop&crop=faces&auto=format&q=80"
+                         alt="Канадский сфинкс"
+                         loading="lazy">
+                    <div class="breed-text">
+                        <strong>Сфинкс</strong>
+                        Бесшёрстная порода с тёплой кожей, очень привязана к хозяину 
+                        и требует регулярного ухода за кожей и ушами. Энергична и любопытна.
+                    </div>
+                </li>
+
+                <!-- Шотландская вислоухая -->
+                <li class="breed-item">
+                    <img class="breed-photo"
+                         src="https://images.unsplash.com/photo-1596854407944-bf87f6fdd49e?w=200&h=200&fit=crop&crop=faces&auto=format&q=80"
+                         alt="Шотландская вислоухая кошка"
+                         loading="lazy">
+                    <div class="breed-text">
+                        <strong>Шотландская вислоухая</strong>
+                        Очаровательные «висячие» ушки, спокойный и покладистый характер. 
+                        Хорошо адаптируется к квартирной жизни.
+                    </div>
+                </li>
+
+                <!-- Абиссинская -->
+                <li class="breed-item">
+                    <img class="breed-photo"
+                         src="https://images.unsplash.com/photo-1573865526739-10659fec78a5?w=200&h=200&fit=crop&crop=faces&auto=format&q=80"
+                         alt="Абиссинская кошка"
+                         loading="lazy">
+                    <div class="breed-text">
+                        <strong>Абиссинская</strong>
+                        Активная, игривая и очень умная кошка. Любит высоту и исследование 
+                        пространства, подходит опытным владельцам.
+                    </div>
+                </li>
+            </ul>
+
+            <p style="margin-top: 1.6rem; text-align: center; font-style: italic; color: #7f5e4b;">
+                — Каждая порода уникальна. Выбирайте сердцем, но не забывайте об особенностях —
+            </p>
+        </section>
+    </div>
+
+    <footer>
+        <p>© 2025 · Особенности пород кошек · Образовательный проект</p>
+        <p class="footer-small">Все коты и кошки заслуживают любви и заботы 🐾</p>
+    </footer>
+</body>
+</html>
